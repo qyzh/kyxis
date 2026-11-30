@@ -54,6 +54,9 @@ graphify-bridge-report.md
 # vercel
 .vercel
 
+# cloudflare
+.wrangler/
+
 # docs/
 docs/
 
