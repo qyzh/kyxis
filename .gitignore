@@ -50,10 +50,6 @@ graphify-out/
 graphify-bridge-plan.md
 graphify-bridge-report.md
 
-
-# vercel
-.vercel
-
 # cloudflare
 .wrangler/
 
