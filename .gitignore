@@ -42,17 +42,11 @@ SEO_AUDIT.md
 .gemini/
 GEMINI.md
 
-.github/
-
 # graphify
 graphify-out/
 .graphify_semantic.json
 graphify-bridge-plan.md
 graphify-bridge-report.md
-
-
-# vercel
-.vercel
 
 # cloudflare
 .wrangler/
