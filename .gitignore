@@ -42,8 +42,6 @@ SEO_AUDIT.md
 .gemini/
 GEMINI.md
 
-.github/
-
 # graphify
 graphify-out/
 .graphify_semantic.json
