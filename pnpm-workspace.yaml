@@ -2,9 +2,12 @@ allowBuilds:
   esbuild: true
   unrs-resolver: true
   workerd: true
+minimumReleaseAgeExclude:
+  - minimatch@11.0.13
 overrides:
   sharp: ^0.35.5
   source-map-js: ^1.2.2
   cross-spawn@7: ^7.1.2
   minimatch@3: ^11.0.12
   brace-expansion@1: ^5.1.4
+  minimatch@10: ^11.0.13
