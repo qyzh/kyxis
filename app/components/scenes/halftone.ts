@@ -1,15 +1,13 @@
 /**
- * Ported from PersonalD2 (features/shell/halftone.ts + HalftoneBackground.tsx), the
- * background of d2.thisnot.my.id: a halftone dot field where green (wins) rises from the
- * bottom-left and red (losses) from the top-right. Dot size follows slowly drifting noise,
- * so the two sides meet along a ragged, moving edge.
+ * A halftone dot field where green (wins) rises from the bottom-left and red (losses)
+ * from the top-right. Dot size follows slowly drifting noise, so the two sides meet
+ * along a ragged, moving edge.
  */
 import type { VectorSceneFactory } from "./dither";
 
 const HALFTONE = {
   /** Grid pitch in CSS pixels; each dot sits in one cell. */
   cell: 11,
-  /** Overall opacity of the dots. */
   strength: 0.5,
   win: "#00E436",
   loss: "#FF004D",

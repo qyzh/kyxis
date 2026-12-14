@@ -23,7 +23,7 @@ export default function Landing({ name, chapters }: { name: string; chapters: Ch
   // The theme on screen lags the selection: Backdrop swaps it mid-glitch.
   const [shown, setShown] = useState<ThemeId>(chapters[0].theme);
   const [copiedHandle, setCopiedHandle] = useState(false);
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyTimer = useRef<NodeJS.Timeout | undefined>(undefined);
   const copy = themes[shown];
 
   // Theme colours live on <html> so the page background and overscroll follow too.
@@ -33,19 +33,15 @@ export default function Landing({ name, chapters }: { name: string; chapters: Ch
 
   useEffect(() => {
     return () => {
-      if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+      clearTimeout(copyTimer.current);
     };
   }, []);
 
   async function handleCopyHandle() {
-    try {
-      await navigator.clipboard?.writeText("@qyzh");
-      setCopiedHandle(true);
-      if (copyTimer.current !== null) clearTimeout(copyTimer.current);
-      copyTimer.current = setTimeout(() => setCopiedHandle(false), 1600);
-    } catch {
-      // Clipboard unavailable in restricted contexts
-    }
+    await navigator.clipboard?.writeText("@qyzh");
+    setCopiedHandle(true);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopiedHandle(false), 1600);
   }
 
   return (
@@ -55,7 +51,6 @@ export default function Landing({ name, chapters }: { name: string; chapters: Ch
       <div className="scanlines pointer-events-none fixed inset-0" aria-hidden />
 
       <div className="relative z-10 flex min-h-[100dvh] w-full flex-col justify-between">
-        {/* Top ambient HUD rail */}
         <nav
           aria-label="World switcher"
           className="hud-top reveal-fade mx-auto flex w-full max-w-5xl items-center justify-between px-5 text-[11px] tracking-[0.2em] text-[var(--ink-faint)] sm:px-8"
@@ -94,7 +89,6 @@ export default function Landing({ name, chapters }: { name: string; chapters: Ch
           </div>
         </nav>
 
-        {/* Centered hero stage */}
         <main className="flex w-full flex-col items-center justify-center py-4 sm:py-8">
           <header className="reveal-fade mb-2 sm:mb-3 px-5 text-center" style={delay(90)}>
             <p className="mb-2.5 sm:mb-3 text-[11px] tracking-[0.25em] text-[var(--ink-faint)] uppercase">
@@ -113,7 +107,6 @@ export default function Landing({ name, chapters }: { name: string; chapters: Ch
           </div>
         </main>
 
-        {/* Bottom HUD bar */}
         <footer
           className="hud-bottom reveal-fade mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 text-[11px] text-[var(--ink-faint)] sm:px-8"
           style={delay(360)}

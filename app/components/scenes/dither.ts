@@ -1,5 +1,3 @@
-// Shared types and helpers for the background scenes.
-
 /** A pixel scene draws one frame into a w×h Uint32 (ABGR) buffer at low resolution. */
 export type Scene = { draw(t: number, buf: Uint32Array): void };
 /** Builds a pixel scene for a given low-res size; called again on every resize. */
