@@ -253,7 +253,7 @@ body {
   opacity: 0;
   background: radial-gradient(
     260px circle at var(--mx, 50%) var(--my, 50%),
-    var(--card-glow, rgb(255 255 255 / 0.14)),
+    var(--card-glow),
     transparent 70%
   );
   transition: opacity 220ms ease;
@@ -276,7 +276,7 @@ body {
 .slide[data-active="true"] .card {
   box-shadow:
     4px 4px 0 0 var(--card-shadow),
-    0 16px 38px -12px var(--card-glow, transparent);
+    0 16px 38px -12px var(--card-glow);
 }
 
 .slide[data-active="true"] .card:active {
@@ -288,7 +288,7 @@ body {
     translate: -2px -2px;
     box-shadow:
       6px 6px 0 0 var(--card-shadow),
-      0 20px 44px -10px var(--card-glow, transparent);
+      0 20px 44px -10px var(--card-glow);
   }
 }
 
@@ -316,7 +316,7 @@ body {
 }
 
 .card-title {
-  font-family: var(--card-font, var(--hero-font)), ui-monospace, monospace;
+  font-family: var(--card-font), ui-monospace, monospace;
   font-size: 24px;
   font-weight: 700;
   line-height: 1.04;
