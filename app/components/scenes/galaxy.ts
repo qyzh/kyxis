@@ -1,7 +1,7 @@
 import { BAYER, fbm, rgb, type SceneFactory } from "./dither";
 
 const PALETTE = [0x050505, 0x1c1c1c, 0x4f4f4f, 0xededed].map(rgb);
-const CORE = rgb(0xffffff); // brightest white for the galactic core
+const CORE = rgb(0xffffff);
 const LEVELS = PALETTE.length - 1;
 
 /** Tilted spiral galaxy over a faint nebula, with twinkling stars. */
@@ -25,7 +25,7 @@ export const galaxy: SceneFactory = (w, h) => {
       const i = y * w + x;
       const dx = x - cx, dy = y - cy;
       const u = dx * cos + dy * sin;
-      const v = (-dx * sin + dy * cos) * 2.3; // inclination
+      const v = (-dx * sin + dy * cos) * 2.3;
       const r = Math.hypot(u, v) / R;
       const cloud = fbm(x * ns, y * ns);
       const dust = fbm(x * ns * 2.7 + 40, y * ns * 2.7 + 40);

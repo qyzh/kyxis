@@ -12,14 +12,12 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-// Heading face for the library theme.
 const garamond = EB_Garamond({
   variable: "--font-garamond",
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
 
-// Pixel heading face for the d2 theme (matches d2.thisnot.my.id).
 const silkscreen = Silkscreen({
   variable: "--font-silkscreen",
   subsets: ["latin"],

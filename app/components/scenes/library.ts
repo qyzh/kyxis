@@ -2,10 +2,10 @@ import { BAYER, fbm, mulberry32, rgb, type SceneFactory } from "./dither";
 
 // Five-step ramps (dark → light), one per material family. Level 0 is shared shadow.
 const RAMPS = [
-  [0x0c0806, 0x2b1b10, 0x5e3b21, 0xa06c3a, 0xeac68c], // walnut / gilt
-  [0x0c0806, 0x2a0f0e, 0x5c1d19, 0x93372b, 0xd98a6a], // oxblood
-  [0x0c0806, 0x12201a, 0x26402f, 0x4c6b46, 0xa9b98a], // forest
-  [0x0c0806, 0x141a2b, 0x26324f, 0x46577e, 0x9fb0cf], // navy
+  [0x0c0806, 0x2b1b10, 0x5e3b21, 0xa06c3a, 0xeac68c],
+  [0x0c0806, 0x2a0f0e, 0x5c1d19, 0x93372b, 0xd98a6a],
+  [0x0c0806, 0x12201a, 0x26402f, 0x4c6b46, 0xa9b98a],
+  [0x0c0806, 0x141a2b, 0x26324f, 0x46577e, 0x9fb0cf],
 ].map((r) => r.map(rgb));
 const LEVELS = 4;
 const WOOD = 0;
@@ -21,8 +21,8 @@ function pickFamily(r: number) {
 export const library: SceneFactory = (w, h) => {
   const n = w * h;
   const rnd = mulberry32(1337);
-  const lum = new Float32Array(n); // material brightness 0..1
-  const fam = new Uint8Array(n); // ramp index
+  const brightness = new Float32Array(n);
+  const rampIndex = new Uint8Array(n);
 
   const shelfH = Math.min(46, Math.max(30, Math.round(h / 6)));
   const plank = 3;
@@ -33,7 +33,7 @@ export const library: SceneFactory = (w, h) => {
     const inShelf = (((y - firstTop) % shelfH) + shelfH) % shelfH;
     const shade = inShelf < 4 ? 0.45 + inShelf * 0.14 : 1;
     for (let x = 0; x < w; x++) {
-      lum[y * w + x] = (0.1 + 0.09 * fbm(x * 0.09, y * 0.012)) * shade;
+      brightness[y * w + x] = (0.1 + 0.09 * fbm(x * 0.09, y * 0.012)) * shade;
     }
   }
 
@@ -65,15 +65,15 @@ export const library: SceneFactory = (w, h) => {
           let L = base * round;
           let F = f;
           if (fromTop === band || by === 3) {
-            F = WOOD; // gilt band
+            F = WOOD;
             L = 0.85 * round;
           } else if (label && fromTop >= band + 4 && fromTop <= band + 8 && bx > 0 && bx < bw - 1) {
-            F = WOOD; // paper label
+            F = WOOD;
             L = 0.95;
           }
-          if (bx === 0) L *= 0.4; // gap between spines
-          lum[i] = L;
-          fam[i] = F;
+          if (bx === 0) L *= 0.4;
+          brightness[i] = L;
+          rampIndex[i] = F;
         }
       }
       x += bw;
@@ -85,8 +85,8 @@ export const library: SceneFactory = (w, h) => {
       const L = py === floor ? 0.78 : 0.48 - (py - floor) * 0.1;
       for (let px = 0; px < w; px++) {
         const i = py * w + px;
-        lum[i] = L * (0.85 + 0.3 * fbm(px * 0.05, py * 0.5));
-        fam[i] = WOOD;
+        brightness[i] = L * (0.85 + 0.3 * fbm(px * 0.05, py * 0.5));
+        rampIndex[i] = WOOD;
       }
     }
   }
@@ -104,7 +104,7 @@ export const library: SceneFactory = (w, h) => {
       const dy = (y - ly) / (h * 0.62);
       const l = 0.2 + 0.8 * Math.exp(-(dx * dx + dy * dy) * 1.6);
       light[i] = l;
-      lit[i] = lum[i] * l;
+      lit[i] = brightness[i] * l;
     }
   }
 
@@ -126,7 +126,7 @@ export const library: SceneFactory = (w, h) => {
           const i = row + x;
           let lvl = Math.floor(lit[i] * flicker * LEVELS + BAYER[by | (x & 3)]);
           if (lvl > LEVELS) lvl = LEVELS;
-          buf[i] = RAMPS[fam[i]][lvl];
+          buf[i] = RAMPS[rampIndex[i]][lvl];
         }
       }
 

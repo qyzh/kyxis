@@ -9,7 +9,7 @@ export type Chapter = {
   theme: ThemeId;
 };
 
-/** Per-theme copy (card ornament, world label, code prefix, CTA). Colours live in app/globals.css, scenes in app/components/scenes/. */
+/** Per-theme copy (card ornament, world label, code prefix, CTA). */
 export const themes: Record<
   ThemeId,
   { ornament: string; worldLabel: string; codePrefix: string; cta: string }

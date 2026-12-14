@@ -5,8 +5,8 @@ import { themes, type Chapter } from "@/lib/content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const host = (url: string) => new URL(url).host;
-const SWIPE = 50; // px of drag needed to change card
-const CLICK_SLOP = 8; // px of drag after which a release no longer counts as a click
+const SWIPE = 50;
+const CLICK_SLOP = 8;
 const WHEEL_COOLDOWN_MS = 420;
 
 export default function ChapterCarousel({
@@ -107,12 +107,8 @@ export default function ChapterCarousel({
           if (Math.abs(dx) > CLICK_SLOP) {
             dragged.current = true;
             if (!drag.current.captured && carouselRef.current) {
-              try {
-                carouselRef.current.setPointerCapture(e.pointerId);
-                drag.current.captured = true;
-              } catch {
-                // Ignore if pointer capture is unavailable
-              }
+              carouselRef.current.setPointerCapture(e.pointerId);
+              drag.current.captured = true;
             }
           }
           setDragX(dx);
@@ -161,7 +157,6 @@ export default function ChapterCarousel({
                     ch.theme === "library" ? "pb-8 sm:pb-7" : ""
                   }`}
                 >
-                  {/* Theme-specific craft accents */}
                   {ch.theme === "d2" && (
                     <span aria-hidden className="d2-top-stripe absolute top-0 left-0 right-0" />
                   )}
@@ -189,13 +184,11 @@ export default function ChapterCarousel({
                     </svg>
                   )}
 
-                  {/* Card top metadata */}
                   <div className="relative flex items-baseline justify-between text-[11px] tracking-[0.22em] text-[var(--card-faint)]">
                     <span className="font-bold">{`${meta.codePrefix}.${pad(i + 1)}`}</span>
                     <span aria-hidden>{meta.ornament}</span>
                   </div>
 
-                  {/* Card main title & tagline */}
                   <div className="relative my-auto py-2">
                     <div className="flex flex-wrap items-center gap-2 mb-2.5">
                       <span className="border border-[var(--card-line)] px-1.5 py-0.5 text-[10px] tracking-[0.18em] text-[var(--card-faint)] uppercase">
@@ -211,7 +204,6 @@ export default function ChapterCarousel({
                     </p>
                   </div>
 
-                  {/* Card footer */}
                   <div className="relative flex items-center justify-between gap-3 border-t border-dashed border-[var(--card-line)] pt-3 text-[12px]">
                     <span className="truncate opacity-75">{host(ch.url)}</span>
                     <span className="enter shrink-0 px-2.5 py-1 text-[11px] font-bold tracking-[0.18em]">
@@ -232,7 +224,6 @@ export default function ChapterCarousel({
         </ol>
       </div>
 
-      {/* Carousel controls */}
       <div className="mt-2 flex items-center justify-center gap-4 text-[var(--ink-faint)]">
         <button type="button" onClick={() => go(active - 1)} aria-label="Previous chapter" className="arrow">
           ◀

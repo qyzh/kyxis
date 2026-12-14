@@ -5,7 +5,6 @@ import type { ThemeId } from "@/lib/content";
 import type { SceneDef } from "./scenes/dither";
 import { drawGlitch, GLITCH_MS } from "./scenes/glitch";
 
-// Size of one dithered "pixel" for pixel scenes, in CSS px.
 const PX = 3;
 // Beyond 1.5x the backdrop looks no sharper but costs more to draw.
 const MAX_DPR = 1.5;
@@ -13,7 +12,6 @@ const FPS = 24;
 
 type Live = { canvas: HTMLCanvasElement; render(t: number): void };
 
-/** Instantiates a scene on its own offscreen canvas. */
 function build(def: SceneDef, cssW: number, cssH: number, ratio: number): Live {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d")!;
@@ -144,7 +142,6 @@ export default function Backdrop({
     function frame(now: number) {
       raf = requestAnimationFrame(frame);
 
-      // Smoothly damp pointer parallax without touching the pixel buffer
       px += (tx - px) * 0.06;
       py += (ty - py) * 0.06;
       canvas!.style.transform = `translate3d(${(-px * 12).toFixed(2)}px, ${(-py * 8).toFixed(2)}px, 0) scale(1.04)`;

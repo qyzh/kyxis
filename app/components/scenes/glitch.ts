@@ -1,7 +1,3 @@
-// The theme-switch transition: horizontal bands tear and slide between the old and new
-// scene, with red/cyan noise and the odd invert flash. Chosen from the transition
-// prototypes (option 5, "Glitch tear").
-
 export const GLITCH_MS = 800;
 
 const smooth = (a: number, b: number, t: number) => {
@@ -39,7 +35,6 @@ export function drawGlitch(
     y += bh;
   }
 
-  // Chromatic noise streaks.
   ctx.globalCompositeOperation = "screen";
   for (let i = 0; i < k * 18; i++) {
     ctx.fillStyle = Math.random() < 0.5 ? "rgba(255,0,77,0.55)" : "rgba(0,229,255,0.45)";
@@ -51,7 +46,6 @@ export function drawGlitch(
     );
   }
 
-  // Occasional full-frame invert.
   if (Math.random() < k * 0.07) {
     ctx.globalCompositeOperation = "difference";
     ctx.fillStyle = "#fff";
