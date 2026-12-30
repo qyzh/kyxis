@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, JetBrains_Mono, Silkscreen } from "next/font/google";
+import { Arimo, EB_Garamond, JetBrains_Mono, Silkscreen } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -10,6 +10,12 @@ export const viewport: Viewport = {
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+});
+
+const arimo = Arimo({
+  variable: "--font-arimo",
+  subsets: ["latin"],
+  weight: "700",
 });
 
 const garamond = EB_Garamond({
@@ -51,7 +57,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme={site.chapters[0].theme}
-      className={`${jetbrainsMono.variable} ${garamond.variable} ${silkscreen.variable}`}
+      className={`${jetbrainsMono.variable} ${garamond.variable} ${silkscreen.variable} ${arimo.variable}`}
     >
       <body className="antialiased font-mono">
         {children}

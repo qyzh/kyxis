@@ -1,8 +1,9 @@
 /** Each theme restyles the whole page: background scene, colours and panel. */
-export type ThemeId = "space" | "library" | "d2" | "terminal" | "discord";
+export type ThemeId = "space" | "library" | "d2" | "terminal" | "discord" | "workers";
 
 export type Chapter = {
   title: string;
+  navLabel?: string;
   url: string;
   note: string;
   tagline: string;
@@ -42,6 +43,12 @@ export const themes: Record<
     ornament: "⠿⠿⠿",
     worldLabel: "Discord",
     codePrefix: "DCP",
+    cta: "OPEN",
+  },
+  workers: {
+    ornament: "■ ● ✓ ○",
+    worldLabel: "Worker States",
+    codePrefix: "HWT",
     cta: "OPEN",
   },
 };
@@ -84,6 +91,14 @@ export const site = {
       note: "rich presence",
       tagline: "Focused agent, project & worker count on Discord.",
       theme: "discord",
+    },
+    {
+      title: "Herdr Worker Tracking",
+      navLabel: "Workers",
+      url: "https://herdr-wt.thisnot.my.id/",
+      note: "worker monitor",
+      tagline: "Agent states, tasks & token usage in one popup.",
+      theme: "workers",
     },
   ] satisfies Chapter[] as Chapter[],
 };
