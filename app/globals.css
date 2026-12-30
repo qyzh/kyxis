@@ -465,3 +465,141 @@ body {
     animation: none !important;
   }
 }
+
+/* Split Terminal */
+:root[data-theme="terminal"] {
+  --bg: #0a0709;
+  --ink: #fff4ed;
+  --ink-faint: #edc3bf;
+  --accent: #ff6265;
+  --panel-line: #8c4649;
+  --hero-font: var(--font-jetbrains-mono);
+  --scan: 0.4;
+  --veil: 1;
+}
+:root[data-theme="terminal"] .veil {
+  background: radial-gradient(ellipse 50% 54%, var(--bg) 30%, transparent),
+    linear-gradient(var(--bg), transparent 14% 86%, var(--bg));
+}
+:root[data-theme="terminal"] header p {
+  background: var(--bg);
+  padding: 3px 10px;
+  display: inline-block;
+}
+:root[data-theme="terminal"] .hero { letter-spacing: -.045em; text-transform: none; }
+:root[data-theme="terminal"] .hero::before { content: "> "; color: var(--accent); }
+:root[data-theme="terminal"]:not([data-glitch]) .hero {
+  text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg);
+}
+
+/* Reserve quiet bands behind navigation and controls. */
+:root[data-theme="terminal"] .backdrop {
+  mask-image: linear-gradient(transparent 4%, black 12% 88%, transparent 96%);
+}
+:root[data-theme="terminal"] .chapter-controls {
+  width: fit-content;
+  margin-inline: auto;
+  background: var(--bg);
+  box-shadow: 0 0 16px 8px var(--bg);
+}
+[data-card-theme="terminal"] {
+  --card-font: var(--font-jetbrains-mono);
+  --card-ruling: 0;
+  --card-bg: #100e10;
+  --card-ink: #fff6ef;
+  --card-faint: #dfc4c2;
+  --card-line: #ef6062;
+  --card-shadow: #6a252a;
+  --card-accent: #ff6767;
+  --card-select-bg: var(--card-accent);
+  --card-select-ink: var(--card-bg);
+  --card-glow: color-mix(in srgb, var(--card-accent) 16%, transparent);
+}
+[data-card-theme="terminal"] .card-title {
+  letter-spacing: -.05em;
+  font-size: clamp(22px, 6.8vw, 32px);
+  text-wrap: balance;
+}
+[data-card-theme="terminal"] .card-title::after { content: "_"; color: var(--card-accent); }
+[data-card-theme="terminal"] .enter { padding-inline: 7px; }
+[data-card-theme="terminal"] > div:first-child {
+  margin: -1.5rem -1.5rem 0;
+  background: var(--card-accent);
+  color: var(--card-bg);
+  padding: 12px 24px 8px;
+}
+[data-card-theme="terminal"] > div:last-child {
+  font-size: clamp(9px, 2.55vw, 12px);
+  gap: 4px;
+}
+
+/* Discord */
+:root[data-theme="discord"] {
+  --bg: #050505;
+  --ink: #fafafa;
+  --ink-faint: #bcbcbc;
+  --panel-line: #646464;
+  --accent: #fff;
+  --scan: 0;
+  --hero-font: var(--font-jetbrains-mono);
+}
+:root[data-theme="discord"] .hero {
+  text-transform: none;
+  font-weight: 400;
+  letter-spacing: -.055em;
+}
+[data-card-theme="discord"] {
+  --card-font: var(--font-jetbrains-mono);
+  --card-accent: var(--card-ink);
+  --card-select-bg: var(--card-ink);
+  --card-select-ink: var(--card-bg);
+  --card-ruling: 0;
+  --card-shadow: transparent;
+  --card-glow: #ffffff0a;
+  --card-bg: #ededed;
+  --card-ink: #050505;
+  --card-faint: #373737;
+  --card-line: #898989;
+  text-align: center;
+}
+[data-card-theme="discord"] > div:last-child {
+  font-size: clamp(9px, 2.65vw, 12px);
+  gap: 4px;
+}
+[data-card-theme="discord"] p { margin-inline: auto; }
+[data-card-theme="discord"] .card-title {
+  font-size: clamp(26px, 7.8vw, 36px);
+  letter-spacing: -.07em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+[data-card-theme="discord"]::before {
+  opacity: 1;
+  background: radial-gradient(#050505 1px, transparent 1.5px) 0 0 / 4px 4px;
+  mask-image: linear-gradient(black, transparent 18px, transparent calc(100% - 18px), black);
+}
+@media (max-height: 740px) {
+  :root[data-theme="discord"] .backdrop {
+    mask-image: linear-gradient(transparent 8%, #0006 15%, transparent 22% 78%, #0006 85%, transparent 92%);
+  }
+}
+
+/* Keep all five controls in reach and show the full labels from 768px. */
+@media (max-width: 639px) {
+  .hud-top, .hud-bottom { padding-inline: 12px; gap: 4px; }
+  .hud-top > span { font-size: 10px; letter-spacing: 0; }
+  .hud-top > div, .chapter-controls > div { gap: 0; }
+  .chapter-controls { gap: 6px; }
+  .chapter-controls > span { letter-spacing: .1em; }
+  [data-card-theme="terminal"] > div:first-child { margin: -20px -20px 0; padding: 8px 20px; }
+}
+@media (max-width: 359px) {
+  .hud-top button, .dot-btn { min-width: 30px; padding-inline: 4px; }
+  .chapter-controls { gap: 3px; }
+  [data-card-theme="terminal"] { padding-inline: 14px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hud-top { padding-inline: 14px; letter-spacing: .04em; white-space: nowrap; }
+  .hud-top > div { gap: 2px; }
+  .hud-top button { padding-inline: 4px; letter-spacing: .035em; }
+}

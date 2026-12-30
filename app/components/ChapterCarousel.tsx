@@ -190,14 +190,16 @@ export default function ChapterCarousel({
                   </div>
 
                   <div className="relative my-auto py-2">
-                    <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                      <span className="border border-[var(--card-line)] px-1.5 py-0.5 text-[10px] tracking-[0.18em] text-[var(--card-faint)] uppercase">
-                        {ch.note}
-                      </span>
-                      <span className="text-[10px] tracking-[0.16em] text-[var(--card-faint)] uppercase opacity-80">
-                        {meta.worldLabel}
-                      </span>
-                    </div>
+                    {ch.theme !== "discord" && (
+                      <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                        <span className="border border-[var(--card-line)] px-1.5 py-0.5 text-[10px] tracking-[0.18em] text-[var(--card-faint)] uppercase">
+                          {ch.note}
+                        </span>
+                        <span className="text-[10px] tracking-[0.16em] text-[var(--card-faint)] uppercase opacity-80">
+                          {meta.worldLabel}
+                        </span>
+                      </div>
+                    )}
                     <p className="card-title">{ch.title}</p>
                     <p className="mt-2.5 text-[12px] leading-relaxed text-[var(--card-faint)] max-w-[30ch]">
                       {ch.tagline}
@@ -224,7 +226,7 @@ export default function ChapterCarousel({
         </ol>
       </div>
 
-      <div className="mt-2 flex items-center justify-center gap-4 text-[var(--ink-faint)]">
+      <div className="chapter-controls mt-2 flex items-center justify-center gap-4 text-[var(--ink-faint)]">
         <button type="button" onClick={() => go(active - 1)} aria-label="Previous chapter" className="arrow">
           ◀
         </button>

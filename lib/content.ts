@@ -1,5 +1,5 @@
 /** Each theme restyles the whole page: background scene, colours and panel. */
-export type ThemeId = "space" | "library" | "d2";
+export type ThemeId = "space" | "library" | "d2" | "terminal" | "discord";
 
 export type Chapter = {
   title: string;
@@ -32,6 +32,18 @@ export const themes: Record<
     codePrefix: "STG",
     cta: "ENTER",
   },
+  terminal: {
+    ornament: ">_  [±]",
+    worldLabel: "Split Terminal",
+    codePrefix: "TTY",
+    cta: "RUN",
+  },
+  discord: {
+    ornament: "⠿⠿⠿",
+    worldLabel: "Discord",
+    codePrefix: "DCP",
+    cta: "OPEN",
+  },
 };
 
 export const site = {
@@ -58,6 +70,20 @@ export const site = {
       note: "dota 2 stats",
       tagline: "Match history, heroes & winrate ledger.",
       theme: "d2",
+    },
+    {
+      title: "Herdr Projects",
+      url: "https://herdr-projects.thisnot.my.id/",
+      note: "agent threads",
+      tagline: "One coordinator, parallel branches & shared memory.",
+      theme: "terminal",
+    },
+    {
+      title: "Herdr Discord Presence",
+      url: "https://herdr-dcp.thisnot.my.id/",
+      note: "rich presence",
+      tagline: "Focused agent, project & worker count on Discord.",
+      theme: "discord",
     },
   ] satisfies Chapter[] as Chapter[],
 };
