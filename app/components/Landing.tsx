@@ -5,6 +5,8 @@ import { themes, type Chapter, type ThemeId } from "@/lib/content";
 import Backdrop from "./Backdrop";
 import ChapterCarousel from "./ChapterCarousel";
 import type { SceneDef } from "./scenes/dither";
+import { discord } from "./scenes/presence";
+import { terminals } from "./scenes/herdr";
 import { galaxy } from "./scenes/galaxy";
 import { halftone } from "./scenes/halftone";
 import { library } from "./scenes/library";
@@ -13,6 +15,8 @@ const SCENES: Record<ThemeId, SceneDef> = {
   space: { kind: "pixels", create: galaxy },
   library: { kind: "pixels", create: library },
   d2: { kind: "vector", create: halftone },
+  terminal: { kind: "vector", create: terminals },
+  discord: { kind: "vector", create: discord },
 };
 const delay = (ms: number) => ({ "--base-delay": `${ms}ms` }) as React.CSSProperties;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -74,6 +78,7 @@ export default function Landing({ name, chapters }: { name: string; chapters: Ch
                   key={ch.url}
                   type="button"
                   onClick={() => select(i)}
+                  aria-label={world}
                   aria-pressed={isSelected}
                   className={`min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 cursor-pointer border px-2.5 py-1.5 sm:px-2 sm:py-1 text-[10px] tracking-[0.16em] uppercase transition-colors ${
                     isSelected

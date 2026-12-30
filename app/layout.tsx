@@ -24,12 +24,14 @@ const silkscreen = Silkscreen({
   weight: ["400", "700"],
 });
 
+const description = `Select a chapter on ${site.name} — ${site.chapters.map(({ title }) => title).join(", ")}.`;
+
 export const metadata: Metadata = {
   title: "THIS NOT MY ID",
-  description: "thisnot.my.id — select a chapter: dir-diare, ukbook, personal-d2.",
+  description,
   openGraph: {
     title: "THIS NOT MY ID",
-    description: "thisnot.my.id — select a chapter: dir-diare, ukbook, personal-d2.",
+    description,
     url: "https://thisnot.my.id",
     type: "website",
   },
