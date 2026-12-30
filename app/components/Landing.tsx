@@ -10,6 +10,7 @@ import { terminals } from "./scenes/herdr";
 import { galaxy } from "./scenes/galaxy";
 import { halftone } from "./scenes/halftone";
 import { library } from "./scenes/library";
+import { workerStates } from "./scenes/workers";
 
 const SCENES: Record<ThemeId, SceneDef> = {
   space: { kind: "pixels", create: galaxy },
@@ -17,6 +18,7 @@ const SCENES: Record<ThemeId, SceneDef> = {
   d2: { kind: "vector", create: halftone },
   terminal: { kind: "vector", create: terminals },
   discord: { kind: "vector", create: discord },
+  workers: { kind: "vector", create: workerStates },
 };
 const delay = (ms: number) => ({ "--base-delay": `${ms}ms` }) as React.CSSProperties;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -72,7 +74,7 @@ export default function Landing({ name, chapters }: { name: string; chapters: Ch
           <div className="flex items-center gap-1.5 sm:gap-2">
             {chapters.map((ch, i) => {
               const isSelected = i === active;
-              const world = themes[ch.theme].worldLabel;
+              const world = ch.navLabel ?? themes[ch.theme].worldLabel;
               return (
                 <button
                   key={ch.url}

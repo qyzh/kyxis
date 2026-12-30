@@ -584,7 +584,7 @@ body {
   }
 }
 
-/* Keep all five controls in reach and show the full labels from 768px. */
+/* Keep all six controls in reach and show the full labels from 768px. */
 @media (max-width: 639px) {
   .hud-top, .hud-bottom { padding-inline: 12px; gap: 4px; }
   .hud-top > span { font-size: 10px; letter-spacing: 0; }
@@ -594,12 +594,90 @@ body {
   [data-card-theme="terminal"] > div:first-child { margin: -20px -20px 0; padding: 8px 20px; }
 }
 @media (max-width: 359px) {
-  .hud-top button, .dot-btn { min-width: 30px; padding-inline: 4px; }
-  .chapter-controls { gap: 3px; }
+  .hud-top button { min-width: 30px; padding-inline: 4px; }
   [data-card-theme="terminal"] { padding-inline: 14px; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .hud-top { padding-inline: 14px; letter-spacing: .04em; white-space: nowrap; }
   .hud-top > div { gap: 2px; }
   .hud-top button { padding-inline: 4px; letter-spacing: .035em; }
+}
+
+/* Give the chapter row its own line when the site name would crowd it. */
+@media (width < 440px), (768px <= width < 1024px) {
+  .hud-top { flex-direction: column; gap: 6px; }
+}
+@media (width < 400px) {
+  .chapter-controls { gap: 4px; }
+  .dot-btn { min-width: 8vw; }
+  .chapter-controls > span { letter-spacing: 0; white-space: nowrap; }
+}
+@media (width >= 1024px) {
+  .hud-top { padding-inline: 20px; white-space: nowrap; }
+  .hud-top > div { gap: 4px; }
+  .hud-top button { padding-inline: 6px; letter-spacing: .08em; }
+}
+
+/* Worker Tracking */
+:root[data-theme="workers"] {
+  --bg: #110e24;
+  --accent: #ccafff;
+  --ink: #faf4ff;
+  --ink-faint: #d7c9ee;
+  --panel-line: #836dac;
+  --scan: .15;
+  --hero-font: var(--font-jetbrains-mono);
+}
+[data-theme="workers"] .backdrop {
+  mask-image: linear-gradient(transparent 7%, black 19% 81%, transparent 93%),
+    radial-gradient(ellipse 360px 320px, transparent 72%, black);
+  mask-composite: intersect;
+}
+[data-theme="workers"] .hero {
+  text-transform: none;
+  letter-spacing: -.06em;
+}
+[data-card-theme="workers"] {
+  --card-font: var(--font-arimo);
+  --card-select-bg: var(--card-accent);
+  --card-select-ink: var(--card-bg);
+  --card-glow: color-mix(in srgb, var(--card-accent) 14%, transparent);
+  --card-ruling: 0;
+  --card-bg: #c9acff;
+  --card-ink: #160e2c;
+  --card-faint: #32234f;
+  --card-line: #614593;
+  --card-shadow: #7144b6;
+  --card-accent: #211438;
+}
+[data-card-theme="workers"] > div:last-child {
+  gap: 4px;
+  font-size: clamp(9px, 2.65vw, 12px);
+}
+[data-card-theme="workers"] .card-title {
+  font-size: clamp(27px, 8.2vw, 39px);
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+[data-card-theme="workers"] > div:first-child span:last-child { font-size: 16px; }
+
+[data-theme="workers"] .chapter-controls {
+  width: fit-content;
+  margin-inline: auto;
+  background: var(--bg);
+  box-shadow: 0 0 16px 8px var(--bg);
+}
+@media (width < 440px) {
+  [data-theme="workers"] .backdrop {
+    mask-image: linear-gradient(transparent 11%, black 18%, #0002 28% 72%, black 84%, transparent 93%);
+  }
+}
+@media (width < 360px) {
+  [data-card-theme="workers"] .flex-wrap span { letter-spacing: .08em; }
+}
+@media (width < 440px), (height < 740px) {
+  [data-theme="workers"] header {
+    background: var(--bg);
+    box-shadow: 0 0 16px 6px var(--bg);
+  }
 }
