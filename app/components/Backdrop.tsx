@@ -182,6 +182,22 @@ export default function Backdrop({
     }
 
     setup();
+    // Keep the Discord art aligned during the resize debounce, including
+    // changes to 100dvh or wrapped navigation without a window resize.
+    const layout = new ResizeObserver(() => {
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
+      const scene = build(scenes.discord, canvas.clientWidth, canvas.clientHeight, ratio);
+      live.discord = scene;
+      if (cur === "discord" && !tr) {
+        scene.render(performance.now());
+        blit(scene);
+      }
+    });
+    for (const el of document.querySelectorAll(".hud-top, main, .hud-bottom")) {
+      layout.observe(el);
+      if (el.parentElement) layout.observe(el.parentElement);
+    }
+    layout.observe(canvas);
     kick.current = () => start(target.current);
     if (!reduceMotion) {
       raf = requestAnimationFrame(frame);
@@ -191,6 +207,7 @@ export default function Backdrop({
     window.addEventListener("resize", onResize);
 
     return () => {
+      layout.disconnect();
       cancelAnimationFrame(raf);
       clearTimeout(resizeTimer);
       finish();
